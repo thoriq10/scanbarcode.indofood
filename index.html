@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Produk QR Code</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>📦 Daftar Produk dengan QR Code</h1>
+    <p>Scan QR Code di bawah menggunakan HP untuk melihat detail produk.</p>
+
+    <div id="produkList" class="produk-list"></div>
+  </div>
+
+  <script>
+    // Data produk
+    const produk = [
+      { nama: "Indomie Kari", berat: 100, status: "Oke" },
+      { nama: "Indomie Soto", berat: 500, status: "Reject" },
+      { nama: "Indomie Goreng", berat: 600, status: "Oke" },
+      { nama: "Sarimi", berat: 400, status: "Reject" },
+      { nama: "Supermi", berat: 200, status: "Oke" }
+    ];
+
+    const produkList = document.getElementById("produkList");
+
+    produk.forEach((p, i) => {
+      // Buat kartu
+      const card = document.createElement("div");
+      card.className = "produk-card";
+
+      // Judul produk
+      const title = document.createElement("h2");
+      title.textContent = p.nama;
+
+      // Detail produk
+      const detail = document.createElement("p");
+      detail.innerHTML = `
+        <strong>Berat:</strong> ${p.berat} kg <br>
+        <strong>Status:</strong> ${p.status}
+      `;
+
+      // Tempat QR
+      const qrDiv = document.createElement("div");
+      qrDiv.id = "qrcode-" + i;
+      qrDiv.className = "qrcode";
+
+      // Masukkan ke kartu
+      card.appendChild(title);
+      card.appendChild(detail);
+      card.appendChild(qrDiv);
+      produkList.appendChild(card);
+
+      // Generate QR (isinya JSON biar jelas saat scan)
+      new QRCode(qrDiv, {
+        text: JSON.stringify(p),
+        width: 120,
+        height: 120
+      });
+    });
+  </script>
+</body>
+</html>
